@@ -17,15 +17,21 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       # pnpm version comes from packageManager in package.json.
       - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: site/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
@@ -42,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: out
-          path: out
+          path: site/out
           retention-days: 3
 
   deploy:
@@ -50,19 +56,25 @@ jobs:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: site/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v5
         with:
           name: out
-          path: out
+          path: site/out
       - name: Deploy static assets Worker
         run: pnpm exec wrangler deploy
         env:
