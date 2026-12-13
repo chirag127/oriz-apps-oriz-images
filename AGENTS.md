@@ -3,6 +3,14 @@
 Free image tools that run in the browser, served at `oriz.in/images/` (Next.js `basePath` `/images`).
 Files never leave the device. Read `okf/index.md` first.
 
+## Location
+
+- Git submodule of the `oriz-apps` umbrella at `apps/oriz-images/`
+  (workspace path `repos/own/public/oriz-apps/apps/oriz-images`).
+- Commit and push here first, then bump the pointer in `oriz-apps`.
+- The build reads nothing outside this folder. Kit tarballs are copied into `vendor/`
+  from `repos/own/public/oriz-kit/.tarballs` (from here: `../../../oriz-kit/.tarballs`).
+
 ## Tools (12)
 
 Compress to KB, resize and batch, crop and rotate, format converter (HEIC, AVIF, WebP, PNG, JPG),

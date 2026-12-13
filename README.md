@@ -23,4 +23,10 @@ pnpm check        # typecheck, lint, unit tests
 pnpm build && pnpm check:budget && pnpm test:e2e
 ```
 
+## Where it lives
+
+This repository is a Git submodule of the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella,
+at `apps/oriz-images/`. In the workspace the path is `repos/own/public/oriz-apps/apps/oriz-images`.
+Kit packages are vendored tarballs in `vendor/`, so the build needs nothing outside this folder.
+
 Migrated from `oriz-img` and `oriz-qr`. MIT licensed.

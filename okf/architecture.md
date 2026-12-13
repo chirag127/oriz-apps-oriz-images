@@ -9,6 +9,13 @@ generated:
 
 # Architecture
 
+## Location
+
+- Since 2026-12-11 this repository is a Git submodule of the `oriz-apps` umbrella at `apps/oriz-images/`.
+  The old workspace path `repos/own/public/oriz-images` is gone.
+- No script, config or CI step reads a path outside this folder. Kit packages are vendored tarballs in
+  `vendor/`; their source is `repos/own/public/oriz-kit/.tarballs` (`../../../oriz-kit/.tarballs` from here).
+
 ## Base path
 
 - `next.config.mjs` sets `basePath: '/images'`. `next/link` adds the prefix, so code uses `/compress/` style hrefs.

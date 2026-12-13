@@ -7,5 +7,8 @@ license: "MIT"
 
 # Oriz Images knowledge
 
-- [Architecture](architecture.md): folders, base path, build output, WASM assets, hosting.
+Location: Git submodule of the `oriz-apps` umbrella at `apps/oriz-images/`
+(workspace path `repos/own/public/oriz-apps/apps/oriz-images`).
+
+- [Architecture](architecture.md): location, folders, base path, build output, WASM assets, hosting.
 - [Decisions](decisions.md): libraries, AI tiers, presets and verified facts.
