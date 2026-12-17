@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Free browser-only image tools on oriz.in/images: compress, resize, crop, convert, passport photo, EXIF, background removal, OCR, alt text, AI image generation and QR codes.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
