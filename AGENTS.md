@@ -9,7 +9,7 @@ Files never leave the device. Read `okf/index.md` first.
   (workspace path `repos/own/public/oriz-apps/apps/oriz-images`).
 - Commit and push here first, then bump the pointer in `oriz-apps`.
 - The build reads nothing outside this folder. Kit tarballs are copied into `vendor/`
-  from `repos/own/public/oriz-kit/.tarballs` (from here: `../../../oriz-kit/.tarballs`).
+  from `repos/own/public/oriz-kit/.tarballs` (from here: `../../../oriz-misc/subs/oriz-kit/.tarballs`).
 
 ## Tools (12)
 
