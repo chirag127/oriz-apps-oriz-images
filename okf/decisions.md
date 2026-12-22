@@ -1,10 +1,9 @@
 ---
-type: Decision
-description: Library choices, AI tiers, presets and verified facts for oriz-images.
+type: Policy
+title: "Decisions"
+description: "Library choices, AI tiers, presets and verified facts for oriz-images."
 tags: [decisions, ai, presets, libraries]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions
