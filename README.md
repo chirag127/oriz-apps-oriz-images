@@ -17,6 +17,7 @@ Free image tools that run in your browser, at [oriz.in/images](https://oriz.in/i
 ## Develop
 
 ```sh
+cd site
 pnpm install
 pnpm dev          # http://localhost:3000/images/
 pnpm check        # typecheck, lint, unit tests
@@ -26,7 +27,8 @@ pnpm build && pnpm check:budget && pnpm test:e2e
 ## Where it lives
 
 This repository is a Git submodule of the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella,
-at `apps/oriz-images/`. In the workspace the path is `repos/own/public/oriz-apps/apps/oriz-images`.
-Kit packages are vendored tarballs in `vendor/`, so the build needs nothing outside this folder.
+at `subs/oriz-apps-oriz-images/`. In this workspace the path is
+`repos/own/public/oriz-site/subs/oriz-apps/subs/oriz-apps-oriz-images`.
+Kit packages are vendored tarballs in `site/vendor/`, so the build needs nothing outside this repository.
 
-Migrated from `oriz-img` and `oriz-qr`. AGPL-3.0-or-later licensed.
+Migrated from `oriz-img` and `oriz-qr`. MIT licensed.

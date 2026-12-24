@@ -1,7 +1,7 @@
 'use client';
 
 import { DownloadIcon, PackageIcon, Trash2Icon } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BeforeAfter } from '@/components/tool/BeforeAfter';
 import { ErrorText, FormatField, NumberField, RangeField, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
@@ -48,51 +48,71 @@ export function ResizeTool() {
   const [progress, setProgress] = useState(0);
   const [err, setErr] = useState('');
 
+  const itemsRef = useRef(items);
+  const generation = useRef(0);
   useEffect(() => {
     return () => {
-      for (const item of items) {
+      generation.current += 1;
+      for (const item of itemsRef.current) {
+        item.loaded.bitmap.close();
         URL.revokeObjectURL(item.beforeUrl);
         if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
       }
+      itemsRef.current = [];
     };
-  }, [items]);
+  }, []);
 
   const addFiles = useCallback(async (files: File[]) => {
+    const started = generation.current;
     setErr('');
-    const next: ResizeItem[] = [];
     for (const file of files) {
+      let loaded: LoadedImage | undefined;
       try {
-        const loaded = await loadImage(file);
-        next.push({
-          id: `${file.name}-${crypto.randomUUID()}`,
-          loaded,
-          beforeUrl: URL.createObjectURL(file),
-        });
+        loaded = await loadImage(file);
+        if (started !== generation.current) {
+          loaded.bitmap.close();
+          return;
+        }
+        itemsRef.current = [
+          ...itemsRef.current,
+          {
+            id: `${file.name}-${crypto.randomUUID()}`,
+            loaded,
+            beforeUrl: URL.createObjectURL(file),
+          },
+        ];
+        setItems(itemsRef.current);
       } catch (e) {
+        loaded?.bitmap.close();
+        if (started !== generation.current) return;
         setErr(`Could not open ${file.name}: ${e instanceof Error ? e.message : 'invalid image'}`);
       }
     }
-    if (next.length > 0) setItems((prev) => [...prev, ...next]);
   }, []);
 
   const clearAll = () => {
-    for (const item of items) {
+    generation.current += 1;
+    for (const item of itemsRef.current) {
       item.loaded.bitmap.close();
       URL.revokeObjectURL(item.beforeUrl);
       if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
     }
+    itemsRef.current = [];
     setItems([]);
+    setBusy(false);
+    setProgress(0);
+    setErr('');
   };
 
   const runResize = async () => {
-    if (items.length === 0) return;
+    const batch = itemsRef.current;
+    if (batch.length === 0) return;
+    const started = generation.current;
     setBusy(true);
     setErr('');
     setProgress(0);
-    const updated: ResizeItem[] = [];
 
-    for (const [i, item] of items.entries()) {
-      if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
+    for (const [i, item] of batch.entries()) {
       try {
         const dims =
           mode === 'percent'
@@ -101,21 +121,25 @@ export function ResizeTool() {
               ? { width: Math.max(1, Math.round(maxW)), height: Math.max(1, Math.round(maxH)) }
               : fitDimensions(item.loaded.width, item.loaded.height, maxW, maxH, upscale);
         const canvas = await resizeCanvas(item.loaded.bitmap, dims.width, dims.height, fmt);
+        if (started !== generation.current) return;
         const blob = await canvasToBlob(canvas, fmt, quality);
-        updated.push({
+        if (started !== generation.current) return;
+        const updated: ResizeItem = {
           ...item,
           outBlob: blob,
           afterUrl: URL.createObjectURL(blob),
           outWidth: dims.width,
           outHeight: dims.height,
-        });
+        };
+        if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
+        itemsRef.current = itemsRef.current.map((current) => (current.id === item.id ? updated : current));
+        setItems(itemsRef.current);
       } catch (e) {
+        if (started !== generation.current) return;
         setErr(e instanceof Error ? e.message : 'Resize failed.');
-        updated.push(item);
       }
-      setProgress(Math.round(((i + 1) / items.length) * 100));
+      setProgress(Math.round(((i + 1) / batch.length) * 100));
     }
-    setItems(updated);
     setBusy(false);
   };
 

@@ -2,7 +2,7 @@
 // html_handling "auto-trailing-slash", and not_found_handling "404-page").
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type ServerResponse } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve(process.cwd(), process.argv[2] ?? 'out');
 const port = Number(process.argv[3] ?? process.env.PORT ?? 4323);
@@ -46,8 +46,15 @@ if (!existsSync(root)) {
 }
 
 createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  const rawPath = decodeURIComponent(url.pathname);
+  let url: URL;
+  let rawPath: string;
+  try {
+    url = new URL(req.url ?? '/', 'http://localhost');
+    rawPath = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end('Bad path');
+    return;
+  }
 
   if (rawPath === '/' || rawPath === BASE_PATH) {
     res.writeHead(307, { location: `${BASE_PATH}/${url.search}` }).end();
@@ -61,7 +68,7 @@ createServer((req, res) => {
 
   const relPath = rawPath.slice(BASE_PATH.length);
   const target = normalize(join(root, relPath));
-  if (!target.startsWith(root)) {
+  if (target !== root && !target.startsWith(`${root}${sep}`)) {
     res.writeHead(400).end('Bad path');
     return;
   }

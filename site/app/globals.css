@@ -1,6 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "@chirag127/oriz-design/globals.css";
+@import "@chirag127/oriz-shell/shell.css";
 /* Shell components from oriz-kit (@chirag127/layout) ship as built JS; let Tailwind scan them. */
 @source "../node_modules/@chirag127/layout/dist";
 @source "../node_modules/@chirag127/ai-settings/dist";
@@ -45,6 +44,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -56,13 +56,9 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.55 0.22 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -75,6 +71,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -86,13 +83,9 @@
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.72 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.556 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.922 0 0);
@@ -110,6 +103,57 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  select {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .oriz-shell {
+    min-inline-size: 0;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  .oriz-shell :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+    scroll-margin-block-start: 1.5rem;
+  }
+  .oriz-shell header > div {
+    min-inline-size: 0;
+    min-block-size: 3.5rem;
+    block-size: auto;
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
+  }
+  .oriz-shell :where(header, [data-slot="site-sidebar"]) :where(a, button),
+  [data-slot="site-drawer"] :where(a, button) {
+    min-block-size: 2.5rem;
+    touch-action: manipulation;
+  }
+  .oriz-shell footer {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .oriz-shell footer :where(div, nav) {
+    min-inline-size: 0;
+  }
+  [data-slot="site-drawer"] {
+    max-inline-size: calc(100vw - 1rem);
+    overscroll-behavior: contain;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,6 +161,8 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

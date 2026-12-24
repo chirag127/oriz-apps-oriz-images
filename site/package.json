@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Free browser-only image tools on oriz.in/images: compress, resize, crop, convert, passport photo, EXIF, background removal, OCR, alt text, AI image generation and QR codes.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
@@ -26,6 +26,8 @@
     "@chirag127/ads": "file:./vendor/chirag127-ads-0.2.0.tgz",
     "@chirag127/ai-settings": "file:./vendor/chirag127-ai-settings-0.2.1.tgz",
     "@chirag127/layout": "file:./vendor/chirag127-layout-0.2.1.tgz",
+    "@chirag127/oriz-design": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz",
     "@chirag127/seo": "file:./vendor/chirag127-seo-0.2.0.tgz",
     "@huggingface/transformers": "4.3.2",

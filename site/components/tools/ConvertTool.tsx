@@ -1,7 +1,7 @@
 'use client';
 
 import { DownloadIcon, PackageIcon, Trash2Icon } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BeforeAfter } from '@/components/tool/BeforeAfter';
 import { ErrorText, FormatField, RangeField, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
@@ -36,56 +36,81 @@ export function ConvertTool() {
   const [progress, setProgress] = useState(0);
   const [err, setErr] = useState('');
 
+  const itemsRef = useRef(items);
+  const generation = useRef(0);
   useEffect(() => {
     return () => {
-      for (const item of items) {
+      generation.current += 1;
+      for (const item of itemsRef.current) {
+        item.loaded.bitmap.close();
         URL.revokeObjectURL(item.beforeUrl);
         if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
       }
+      itemsRef.current = [];
     };
-  }, [items]);
+  }, []);
 
   const addFiles = useCallback(async (files: File[]) => {
+    const started = generation.current;
     setErr('');
-    const next: ConvertItem[] = [];
     for (const file of files) {
+      let loaded: LoadedImage | undefined;
       try {
-        const loaded = await loadImage(file);
+        loaded = await loadImage(file);
+        if (started !== generation.current) {
+          loaded.bitmap.close();
+          return;
+        }
         const previewCanvas = drawToCanvas(
           loaded.bitmap,
           Math.min(900, loaded.width),
           Math.round(loaded.height * Math.min(1, 900 / loaded.width)),
         );
         const previewBlob = await canvasToBlob(previewCanvas, 'png', 100);
-        next.push({
-          id: `${file.name}-${crypto.randomUUID()}`,
-          loaded,
-          beforeUrl: URL.createObjectURL(previewBlob),
-        });
+        if (started !== generation.current) {
+          loaded.bitmap.close();
+          return;
+        }
+        itemsRef.current = [
+          ...itemsRef.current,
+          {
+            id: `${file.name}-${crypto.randomUUID()}`,
+            loaded,
+            beforeUrl: URL.createObjectURL(previewBlob),
+          },
+        ];
+        setItems(itemsRef.current);
       } catch (e) {
+        loaded?.bitmap.close();
+        if (started !== generation.current) return;
         setErr(`Could not decode ${file.name}: ${e instanceof Error ? e.message : 'unsupported file'}`);
       }
     }
-    if (next.length > 0) setItems((prev) => [...prev, ...next]);
   }, []);
 
   const clearAll = () => {
-    for (const item of items) {
+    generation.current += 1;
+    for (const item of itemsRef.current) {
       item.loaded.bitmap.close();
       URL.revokeObjectURL(item.beforeUrl);
       if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
     }
+    itemsRef.current = [];
     setItems([]);
+    setBusy(false);
+    setProgress(0);
+    setErr('');
   };
 
   const runConvert = async () => {
-    if (items.length === 0) return;
+    const batch = itemsRef.current;
+    if (batch.length === 0) return;
+    const started = generation.current;
     setBusy(true);
     setErr('');
     setProgress(0);
-    const updated: ConvertItem[] = [];
-    for (const [i, item] of items.entries()) {
-      if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
+    for (const [i, item] of batch.entries()) {
+      let updated: ConvertItem;
       try {
         const fill = fillFor(fmt);
         const canvas = drawToCanvas(
@@ -95,21 +120,25 @@ export function ConvertTool() {
           fill ? { fill } : {},
         );
         const blob = await canvasToBlob(canvas, fmt, quality);
-        updated.push({
+        if (started !== generation.current) return;
+        updated = {
           ...item,
           outBlob: blob,
           afterUrl: URL.createObjectURL(blob),
           error: undefined,
-        });
+        };
+        if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
       } catch (e) {
-        updated.push({
+        if (started !== generation.current) return;
+        updated = {
           ...item,
           error: e instanceof Error ? e.message : 'Conversion failed.',
-        });
+        };
       }
-      setProgress(Math.round(((i + 1) / items.length) * 100));
+      itemsRef.current = itemsRef.current.map((current) => (current.id === item.id ? updated : current));
+      setItems(itemsRef.current);
+      setProgress(Math.round(((i + 1) / batch.length) * 100));
     }
-    setItems(updated);
     setBusy(false);
   };
 

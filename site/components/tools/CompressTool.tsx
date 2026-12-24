@@ -1,7 +1,7 @@
 'use client';
 
 import { DownloadIcon, PackageIcon, Trash2Icon } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BeforeAfter } from '@/components/tool/BeforeAfter';
 import { ErrorText, FormatField, NumberField, RangeField, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
@@ -44,14 +44,19 @@ export function CompressTool() {
   const [progress, setProgress] = useState(0);
   const [err, setErr] = useState('');
 
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
   useEffect(() => {
     return () => {
-      for (const item of items) {
+      for (const item of itemsRef.current) {
+        item.loaded.bitmap.close();
         URL.revokeObjectURL(item.beforeUrl);
         if (item.afterUrl) URL.revokeObjectURL(item.afterUrl);
       }
     };
-  }, [items]);
+  }, []);
 
   const addFiles = useCallback(async (files: File[]) => {
     setErr('');

@@ -221,13 +221,24 @@ export function downloadBlob(blob: Blob, filename: string): void {
 }
 
 export function uniqueNames(names: readonly string[]): string[] {
+  const taken = new Set(names);
   const seen = new Map<string, number>();
   return names.map((name) => {
     const count = seen.get(name) ?? 0;
-    seen.set(name, count + 1);
-    if (count === 0) return name;
+    if (count === 0) {
+      seen.set(name, 1);
+      return name;
+    }
     const dot = name.lastIndexOf('.');
-    return dot > 0 ? `${name.slice(0, dot)}-${count + 1}${name.slice(dot)}` : `${name}-${count + 1}`;
+    let suffix = count + 1;
+    let candidate: string;
+    do {
+      candidate = dot > 0 ? `${name.slice(0, dot)}-${suffix}${name.slice(dot)}` : `${name}-${suffix}`;
+      suffix += 1;
+    } while (taken.has(candidate));
+    seen.set(name, suffix - 1);
+    taken.add(candidate);
+    return candidate;
   });
 }
 
