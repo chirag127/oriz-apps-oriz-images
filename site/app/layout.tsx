@@ -1,4 +1,4 @@
-import { themeInitScript } from '@chirag127/layout';
+import { themeInitScript } from '@chirag127/oriz-shell/client';
 import { buildMetadata } from '@chirag127/seo';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -10,8 +10,8 @@ export const metadata: Metadata = buildMetadata({ site: SITE });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f5f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#111820' },
   ],
   colorScheme: 'light dark',
 };

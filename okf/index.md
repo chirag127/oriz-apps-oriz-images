@@ -7,8 +7,7 @@ license: "MIT"
 
 # Oriz Images knowledge
 
-Location: Git submodule of the `oriz-apps` umbrella at `apps/oriz-images/`
-(workspace path `repos/own/public/oriz-apps/apps/oriz-images`).
+This checkout is `subs/oriz-apps-oriz-images` in the [oriz-apps umbrella](../../../okf/index.md).
 
-- [Architecture](architecture.md): location, folders, base path, build output, WASM assets, hosting.
-- [Decisions](decisions.md): libraries, AI tiers, presets and verified facts.
+* [Architecture](architecture.md) - How oriz-images is built and served at oriz.in/images from one static Next.js export.
+* [Decisions](decisions.md) - Library choices, AI tiers, presets and verified facts for oriz-images.
