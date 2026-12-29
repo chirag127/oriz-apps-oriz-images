@@ -1,12 +1,11 @@
 'use client';
 
+import { Button, Progress } from '@chirag127/oriz-ui';
 import { DownloadIcon, PackageIcon, Trash2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BeforeAfter } from '@/components/tool/BeforeAfter';
 import { ErrorText, FormatField, NumberField, RangeField, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import {
   canvasToBlob,
   downloadBlob,

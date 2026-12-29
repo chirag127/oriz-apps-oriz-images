@@ -1,11 +1,10 @@
 'use client';
 
+import { Badge, Button } from '@chirag127/oriz-ui';
 import { CameraIcon, CameraOffIcon, CheckIcon, CopyIcon, ExternalLinkIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ErrorText, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { isSafeActionLink } from '@/lib/qr-payload';
 import { BASE_PATH } from '@/lib/seo';
 

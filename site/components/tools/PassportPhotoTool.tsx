@@ -1,12 +1,10 @@
 'use client';
 
+import { Badge, Button, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui';
 import { DownloadIcon, PrinterIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ErrorText, Field, NumberField, RangeField } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import {
   canvasToBlob,
   context2d,

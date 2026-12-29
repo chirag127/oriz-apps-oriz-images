@@ -1,15 +1,15 @@
 'use client';
-// Shared client-side AI & on-device singletons backed by @chirag127/oz-ai and @chirag127/ai-settings.
+// Shared client-side AI & on-device singletons backed by @chirag127/oriz-ai and @chirag127/oriz-ai-settings.
 // No servers of our own; reads the shared localStorage settings written by oriz.in/settings/.
 
-import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/ai-settings';
+import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/oriz-ai-settings';
 import {
   type AiClient,
   createOnDevice,
   type OnDevice,
   type TesseractModule,
   type TransformersModule,
-} from '@chirag127/oz-ai';
+} from '@chirag127/oriz-ai';
 import { BASE_PATH } from './seo';
 
 let storeSingleton: AiSettingsStore | null = null;

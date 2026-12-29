@@ -1,6 +1,6 @@
 // Server component: the static frame of every tool page (h1, how-to, FAQ, related tools, JSON-LD).
-import { AdSlot } from '@chirag127/ads';
-import { JsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { JsonLd } from '@chirag127/oriz-seo';
 import { ArrowRightIcon, ShieldCheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';

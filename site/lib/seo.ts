@@ -10,7 +10,7 @@ import {
   type SiteConfig,
   webApplicationJsonLd,
   webSiteJsonLd,
-} from '@chirag127/seo';
+} from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 
 export const BASE_PATH = '/images';

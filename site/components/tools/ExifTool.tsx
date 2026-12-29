@@ -1,12 +1,10 @@
 'use client';
 
+import { Alert, AlertDescription, AlertTitle, Badge, Button } from '@chirag127/oriz-ui';
 import { CheckIcon, CopyIcon, DownloadIcon, MapPinIcon, ShieldCheckIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ErrorText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   canvasToBlob,
   context2d,

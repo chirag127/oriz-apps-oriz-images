@@ -1,5 +1,5 @@
 // Server component: builds the sidebar from the tool registry at build time.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { NavGroup, SiteNav } from '@chirag127/oriz-layout';
 import type { ReactNode } from 'react';
 import { IMAGE_GROUPS, IMAGE_TOOLS, toolHref } from '@/lib/registry';
 import { AppShell } from './AppShell';

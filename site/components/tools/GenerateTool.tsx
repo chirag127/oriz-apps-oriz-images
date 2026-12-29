@@ -1,13 +1,11 @@
 'use client';
 
-import { AiConsentDialog, useAiConsent } from '@chirag127/ai-settings';
+import { AiConsentDialog, useAiConsent } from '@chirag127/oriz-ai-settings';
+import { Button, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-ui';
 import { DownloadIcon, ShuffleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Assist } from '@/components/ai/Assist';
 import { ErrorText, Field, NumberField } from '@/components/tool/controls';
-import { Button } from '@/components/ui/button';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { Textarea } from '@/components/ui/textarea';
 import { downloadBlob } from '@/lib/browser-image';
 import { formatFileSize } from '@/lib/image-math';
 import { IMAGE_SIZES, imageErrorMessage, MAX_PROMPT_CHARS, pollinationsImageUrl } from '@/lib/pollinations';

@@ -1,15 +1,13 @@
 'use client';
 
-import { AiConsentDialog, useAiConsent } from '@chirag127/ai-settings';
-import { AI_THIRD_PARTY_NOTICE, downloadAdvice, onDeviceModel } from '@chirag127/oz-ai';
+import { AI_THIRD_PARTY_NOTICE, downloadAdvice, onDeviceModel } from '@chirag127/oriz-ai';
+import { AiConsentDialog, useAiConsent } from '@chirag127/oriz-ai-settings';
+import { Button, Progress, Textarea } from '@chirag127/oriz-ui';
 import { CheckIcon, CopyIcon, DownloadIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Assist } from '@/components/ai/Assist';
 import { ErrorText, Field, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { Textarea } from '@/components/ui/textarea';
 import { getAiClient, getAiSettingsStore, getOnDevice, tryChromeImagePrompt } from '@/lib/ai-client';
 import { privacyForFeature } from '@/lib/ai-features';
 import { type LoadedImage, loadImage, previewDataUrl } from '@/lib/browser-image';

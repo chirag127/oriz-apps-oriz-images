@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui';
 import {
   DownloadIcon,
   FlipHorizontal2Icon,
@@ -10,7 +11,6 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ErrorText, FormatField, NumberField, RangeField } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Button } from '@/components/ui/button';
 import {
   canvasToBlob,
   downloadBlob,

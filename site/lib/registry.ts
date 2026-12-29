@@ -1,5 +1,5 @@
 // Tool registry for Oriz Images: single source of truth for sidebar nav, home hub, sitemap, SEO and pages.
-import type { FaqItem } from '@chirag127/seo';
+import type { FaqItem } from '@chirag127/oriz-seo';
 
 export type ImageToolGroupId = 'optimize' | 'photos' | 'ai' | 'qr';
 

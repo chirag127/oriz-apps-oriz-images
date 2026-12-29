@@ -1,15 +1,12 @@
 'use client';
 
-import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
+import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oriz-ai';
+import { Button, Input, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-ui';
 import { DownloadIcon } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { renderSVG } from 'uqr';
 import { Assist } from '@/components/ai/Assist';
 import { ErrorText, Field } from '@/components/tool/controls';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { Textarea } from '@/components/ui/textarea';
 import { blobToDataUrl, canvasToBlob, context2d, createCanvas, downloadBlob } from '@/lib/browser-image';
 import {
   encodePayload,

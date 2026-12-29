@@ -1,9 +1,9 @@
 'use client';
 
-import { AiAssist, type AiAssistProps } from '@chirag127/ai-settings';
-import type { AiClient, Privacy } from '@chirag127/oz-ai';
+import type { AiClient, Privacy } from '@chirag127/oriz-ai';
+import { AiAssist, type AiAssistProps } from '@chirag127/oriz-ai-settings';
+import { Button } from '@chirag127/oriz-ui';
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { getAiClient, getAiSettingsStore } from '@/lib/ai-client';
 import { type AiFeatureId, privacyForFeature } from '@/lib/ai-features';
 

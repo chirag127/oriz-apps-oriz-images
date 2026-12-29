@@ -1,13 +1,11 @@
 'use client';
 
-import { downloadAdvice, TESSERACT_LANG_BYTES } from '@chirag127/oz-ai';
+import { downloadAdvice, TESSERACT_LANG_BYTES } from '@chirag127/oriz-ai';
+import { Button, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-ui';
 import { CheckIcon, CopyIcon, DownloadIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ErrorText, Field, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Button } from '@/components/ui/button';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { Textarea } from '@/components/ui/textarea';
 import { getOnDevice } from '@/lib/ai-client';
 import { downloadBlob } from '@/lib/browser-image';
 

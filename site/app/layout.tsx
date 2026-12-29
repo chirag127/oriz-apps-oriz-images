@@ -1,5 +1,5 @@
-import { themeInitScript } from '@chirag127/oriz-shell/client';
-import { buildMetadata } from '@chirag127/seo';
+import { themeInitScript } from '@chirag127/oriz-browser';
+import { buildMetadata } from '@chirag127/oriz-seo';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteShell } from '@/components/shell/SiteShell';

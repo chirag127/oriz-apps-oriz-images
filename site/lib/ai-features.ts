@@ -1,7 +1,7 @@
 // The AI features of Oriz Images and their privacy floors. Pure: no browser APIs.
 // A floor is the loosest level a feature allows. The user can only make it stricter in Settings.
-import { type AiFeature, type AiSettings, privacyFor } from '@chirag127/ai-settings';
-import type { Privacy } from '@chirag127/oz-ai';
+import { type AiFeature, type AiSettings, privacyFor } from '@chirag127/oriz-ai-settings';
+import type { Privacy } from '@chirag127/oriz-ai';
 
 export type AiFeatureId = 'alt-text' | 'qr-fill' | 'image-prompt';
 

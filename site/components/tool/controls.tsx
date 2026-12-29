@@ -1,9 +1,7 @@
 'use client';
+import { Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui';
 // Small shared form controls for the tools, built on the shadcn primitives.
 import type { ReactNode } from 'react';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import type { OutputFormat } from '@/lib/image-math';
 import { cn } from '@/lib/utils';
 

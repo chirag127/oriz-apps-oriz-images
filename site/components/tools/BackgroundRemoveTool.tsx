@@ -1,14 +1,12 @@
 'use client';
 
-import { downloadAdvice, onDeviceModel } from '@chirag127/oz-ai';
+import { downloadAdvice, onDeviceModel } from '@chirag127/oriz-ai';
+import { Button, NativeSelect, NativeSelectOption, Progress } from '@chirag127/oriz-ui';
 import { DownloadIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BeforeAfter } from '@/components/tool/BeforeAfter';
 import { ErrorText, Field, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
-import { Button } from '@/components/ui/button';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { Progress } from '@/components/ui/progress';
 import { getOnDevice } from '@/lib/ai-client';
 import { canvasToBlob, context2d, createCanvas, downloadBlob } from '@/lib/browser-image';
 import { formatFileSize, renameForOp } from '@/lib/image-math';

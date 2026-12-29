@@ -182,33 +182,51 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@chirag127/oz-ai': file:./vendor/chirag127-oz-ai-3.0.0.tgz
+  '@chirag127/oriz-ai': file:./vendor/chirag127-oriz-ai-4.1.0.tgz
+  '@chirag127/oriz-core': file:./vendor/chirag127-oriz-core-0.1.0.tgz
+  '@chirag127/oriz-browser': file:./vendor/chirag127-oriz-browser-0.1.0.tgz
+  '@chirag127/oriz-search': file:./vendor/chirag127-oriz-search-0.1.0.tgz
+  '@chirag127/oriz-ui': file:./vendor/chirag127-oriz-ui-0.1.0.tgz
+  '@chirag127/oriz-react': file:./vendor/chirag127-oriz-react-0.1.0.tgz
+  '@chirag127/oriz-theme': file:./vendor/chirag127-oriz-theme-0.1.0.tgz
 
 importers:
 
   .:
     dependencies:
-      '@chirag127/ads':
-        specifier: file:./vendor/chirag127-ads-0.2.0.tgz
-        version: file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)
-      '@chirag127/ai-settings':
-        specifier: file:./vendor/chirag127-ai-settings-0.2.1.tgz
-        version: file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@chirag127/layout':
-        specifier: file:./vendor/chirag127-layout-0.2.1.tgz
-        version: file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@chirag127/oriz-design':
-        specifier: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design
-        version: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)
-      '@chirag127/oriz-shell':
-        specifier: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell
-        version: file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@chirag127/oz-ai':
-        specifier: file:vendor/chirag127-oz-ai-3.0.0.tgz
-        version: file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
-      '@chirag127/seo':
-        specifier: file:./vendor/chirag127-seo-0.2.0.tgz
-        version: file:vendor/chirag127-seo-0.2.0.tgz(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-ads':
+        specifier: file:./vendor/chirag127-oriz-ads-0.2.0.tgz
+        version: file:vendor/chirag127-oriz-ads-0.2.0.tgz(react@19.3.1)
+      '@chirag127/oriz-ai':
+        specifier: file:vendor/chirag127-oriz-ai-4.1.0.tgz
+        version: file:vendor/chirag127-oriz-ai-4.1.0.tgz(react@19.3.1)
+      '@chirag127/oriz-ai-settings':
+        specifier: file:./vendor/chirag127-oriz-ai-settings-0.3.0.tgz
+        version: file:vendor/chirag127-oriz-ai-settings-0.3.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-browser':
+        specifier: file:vendor/chirag127-oriz-browser-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-browser-0.1.0.tgz
+      '@chirag127/oriz-core':
+        specifier: file:vendor/chirag127-oriz-core-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-core-0.1.0.tgz
+      '@chirag127/oriz-layout':
+        specifier: file:./vendor/chirag127-oriz-layout-0.2.1.tgz
+        version: file:vendor/chirag127-oriz-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-react':
+        specifier: file:vendor/chirag127-oriz-react-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-react-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-search':
+        specifier: file:vendor/chirag127-oriz-search-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-search-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-seo':
+        specifier: file:./vendor/chirag127-oriz-seo-0.2.0.tgz
+        version: file:vendor/chirag127-oriz-seo-0.2.0.tgz(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      '@chirag127/oriz-theme':
+        specifier: file:vendor/chirag127-oriz-theme-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-theme-0.1.0.tgz(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)
+      '@chirag127/oriz-ui':
+        specifier: file:vendor/chirag127-oriz-ui-0.1.0.tgz
+        version: file:vendor/chirag127-oriz-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@huggingface/transformers':
         specifier: 4.3.2
         version: 4.3.2(@types/node@26.6.12)
@@ -554,23 +572,45 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@chirag127/ads@file:vendor/chirag127-ads-0.2.0.tgz':
-    resolution: {integrity: sha512-OtvKly0ha/daC5LT51+hzz1fjla4nAHVb+VwNW1XxBhVoIr6fVCCtIeK4m+fe9URHnqff03PWDo25odaQbTJsQ==, tarball: file:vendor/chirag127-ads-0.2.0.tgz}
+  '@chirag127/oriz-ads@file:vendor/chirag127-oriz-ads-0.2.0.tgz':
+    resolution: {integrity: sha512-Jc/QL6mX39oesux7nu1C2vODNAVmLcOr2fdS6O02bsksV1t71cAQbeNBm+j6b5wWLvyKRFKSQ1uMOY7qvtNgeQ==, tarball: file:vendor/chirag127-oriz-ads-0.2.0.tgz}
     version: 0.2.0
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz':
-    resolution: {integrity: sha512-jq/toWiZJh5XZULTiKgfcZNsdFeXJ8Pu8Tz9RUrdAAOmfQZWHDj+jLNMdf0a0X+DG8m9/PkRFHvgAVv9Bm6OBA==, tarball: file:vendor/chirag127-ai-settings-0.2.1.tgz}
-    version: 0.2.1
+  '@chirag127/oriz-ai-settings@file:vendor/chirag127-oriz-ai-settings-0.3.0.tgz':
+    resolution: {integrity: sha512-AOZa8ey0+TnIo5c8GqOuiMzvWtSBxfGYjnanbVo2bUVctz2jgrEfm4gmOxmkPmcEnnwAFJC6FGoqupshiVTbgQ==, tarball: file:vendor/chirag127-oriz-ai-settings-0.3.0.tgz}
+    version: 0.3.0
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
       react-dom: ^19.3.0
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz':
-    resolution: {integrity: sha512-WrfHijEt9pGMc9yjbR0uDJANg4/gyciVvUlYQrVuIsdgTllo8lJeSdDmIUcUzVglonUbCIIu7BNQ49OBx+zeyA==, tarball: file:vendor/chirag127-layout-0.2.1.tgz}
+  '@chirag127/oriz-ai@file:vendor/chirag127-oriz-ai-4.1.0.tgz':
+    resolution: {integrity: sha512-AmOzTU1FLquTY6Y5+XJsCqPxdVCeepYMYpdIJkq9++PvWUCtRLoSTgagMJvhlnN1xq6Ruy6+dIGIH80c8gIRZw==, tarball: file:vendor/chirag127-oriz-ai-4.1.0.tgz}
+    version: 4.1.0
+    engines: {node: '>=20'}
+    hasBin: true
+    peerDependencies:
+      '@types/vscode': '>=1.90.0'
+      react: ^19.3.0
+    peerDependenciesMeta:
+      '@types/vscode':
+        optional: true
+      react:
+        optional: true
+
+  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0.tgz':
+    resolution: {integrity: sha512-Y2FMhhAIqqweZrQ5OFF2pyL1N+FDI0/GKXtM6nEBuMbAyxvLw2LHrXw+spAbstft/WTmnsd3X+0ahcAFrBtLkg==, tarball: file:vendor/chirag127-oriz-browser-0.1.0.tgz}
+    version: 0.1.0
+
+  '@chirag127/oriz-core@file:vendor/chirag127-oriz-core-0.1.0.tgz':
+    resolution: {integrity: sha512-7O89GgsOZn5R/239/6r7vggPN5O2Yr11AvMhzPx0GwEnH+xCBc8uMyqBzWAMo/XBsulwUrBnnvGBpVSS1TfsfQ==, tarball: file:vendor/chirag127-oriz-core-0.1.0.tgz}
+    version: 0.1.0
+
+  '@chirag127/oriz-layout@file:vendor/chirag127-oriz-layout-0.2.1.tgz':
+    resolution: {integrity: sha512-KWbPOZR1ZxSrT7jeoB1+8tYVnYZA0PMgd51GMxcGl0+P1UEpRXkPFpT0/S1OUxwpXT4XkIW0ZgEnNc5lt2vZPg==, tarball: file:vendor/chirag127-oriz-layout-0.2.1.tgz}
     version: 0.2.1
     engines: {node: '>=22.14.0'}
     peerDependencies:
@@ -578,41 +618,51 @@ packages:
       react: ^19.3.0
       react-dom: ^19.3.0
 
-  '@chirag127/oriz-design@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design':
-    resolution: {directory: ../../../../oriz-misc/subs/oriz-kit/packages/oriz-design, type: directory}
+  '@chirag127/oriz-react@file:vendor/chirag127-oriz-react-0.1.0.tgz':
+    resolution: {integrity: sha512-TiVrBdNaL34N+nJ72uYCqk8d1hO4au38rojoSvAE4kWxAmP9SkTHAlHTKysrqu5jgqFncg2jqR7sr8ZkFDt1Pg==, tarball: file:vendor/chirag127-oriz-react-0.1.0.tgz}
+    version: 0.1.0
+    peerDependencies:
+      lucide-react: ^1.89.0
+      react: ^19.3.0
+      react-dom: ^19.3.0
+
+  '@chirag127/oriz-search@file:vendor/chirag127-oriz-search-0.1.0.tgz':
+    resolution: {integrity: sha512-tFS6+SkH2kYoH3DtX9mkq10Hr19wjvSG0wBti7jPMaDqo2ppwvjf+caME1/GhCmqdj4Jv6QGyFRAaJKrVJq7RA==, tarball: file:vendor/chirag127-oriz-search-0.1.0.tgz}
+    version: 0.1.0
+    peerDependencies:
+      react: ^19.3.0
+      react-dom: ^19.3.0
+
+  '@chirag127/oriz-seo@file:vendor/chirag127-oriz-seo-0.2.0.tgz':
+    resolution: {integrity: sha512-AikGVPvvwyYEzgO25qQiwrBrGPHMBr+iuzZ1n59/e/vM3JyP1V/mKf+EpQwfb0TuTNaTZDcJdUU1bI0i4Bofsw==, tarball: file:vendor/chirag127-oriz-seo-0.2.0.tgz}
+    version: 0.2.0
+    engines: {node: '>=22.14.0'}
+    peerDependencies:
+      next: ^16.0.0
+      react: ^19.3.0
+
+  '@chirag127/oriz-theme@file:vendor/chirag127-oriz-theme-0.1.0.tgz':
+    resolution: {integrity: sha512-1Eyue5/TWdw+jcJU5U695a+PCwO/bM6+n6ftUg7TJT+bIW4mr+r69EkG4FmFP8cEYY5epgbffahKlAZ9bp5JpQ==, tarball: file:vendor/chirag127-oriz-theme-0.1.0.tgz}
+    version: 0.1.0
     peerDependencies:
       shadcn: ^4.24.1
       tailwindcss: ^4.3.5
       tw-animate-css: ^1.4.0
+    peerDependenciesMeta:
+      shadcn:
+        optional: true
+      tailwindcss:
+        optional: true
+      tw-animate-css:
+        optional: true
 
-  '@chirag127/oriz-shell@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell':
-    resolution: {directory: ../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell, type: directory}
+  '@chirag127/oriz-ui@file:vendor/chirag127-oriz-ui-0.1.0.tgz':
+    resolution: {integrity: sha512-eKDogJHJ03rlym7sR+G9qoS4Q3alb9dYozuDdlSOPctmx4IHkXQnoZBlX6fYaCzP/zVfwQuBWB614Lj3Pby3ng==, tarball: file:vendor/chirag127-oriz-ui-0.1.0.tgz}
+    version: 0.1.0
     peerDependencies:
-      astro: ^7.5.1
       lucide-react: ^1.89.0
       react: ^19.3.0
       react-dom: ^19.3.0
-    peerDependenciesMeta:
-      astro:
-        optional: true
-
-  '@chirag127/oz-ai@file:vendor/chirag127-oz-ai-3.0.0.tgz':
-    resolution: {integrity: sha512-0/h4lFpgY67t7RtKrrNAn7/tgWzM/Xa8DW1ZTs60lTWBVXhyA86E6+twcIOKtrV4npKMCMlpcNt0+g7JOK61fw==, tarball: file:vendor/chirag127-oz-ai-3.0.0.tgz}
-    version: 3.0.0
-    engines: {node: '>=22.14.0'}
-    peerDependencies:
-      react: ^19.3.0
-    peerDependenciesMeta:
-      react:
-        optional: true
-
-  '@chirag127/seo@file:vendor/chirag127-seo-0.2.0.tgz':
-    resolution: {integrity: sha512-SMppR8NtbBp7PIDXTeEqi5UXxJTULMraP2mn30mMk/jejlYhFsklAoKOnKSiixcb32XLE/lDjRKvTUIK+dMtmQ==, tarball: file:vendor/chirag127-seo-0.2.0.tgz}
-    version: 0.2.0
-    engines: {node: '>=22.14.0'}
-    peerDependencies:
-      next: ^16.0.0
-      react: ^19.3.0
 
   '@cloudflare/kv-asset-handler@0.5.1':
     resolution: {integrity: sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==}
@@ -3642,6 +3692,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-fest@0.20.2:
     resolution: {integrity: sha512-Ne+eE4r0/iWnpAxD852z3A+N0Bt5RN//NjJwRd2VFHEmrywxf5vsZlh4R6lixl6B+wz/8d+maTSAkN1FIkI3LQ==}
@@ -4161,18 +4212,28 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
 
-  '@chirag127/ads@file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)':
+  '@chirag127/oriz-ads@file:vendor/chirag127-oriz-ads-0.2.0.tgz(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/oriz-ai-settings@file:vendor/chirag127-oriz-ai-settings-0.3.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@atlaskit/pragmatic-drag-and-drop': 4.0.0
-      '@chirag127/oz-ai': file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
+      '@chirag127/oriz-ai': file:vendor/chirag127-oriz-ai-4.1.0.tgz(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/vscode'
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/oriz-ai@file:vendor/chirag127-oriz-ai-4.1.0.tgz(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+
+  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0.tgz': {}
+
+  '@chirag127/oriz-core@file:vendor/chirag127-oriz-core-0.1.0.tgz': {}
+
+  '@chirag127/oriz-layout@file:vendor/chirag127-oriz-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
@@ -4191,13 +4252,45 @@ snapshots:
       - '@types/react-dom'
       - date-fns
 
-  '@chirag127/oriz-design@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)':
+  '@chirag127/oriz-react@file:vendor/chirag127-oriz-react-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
+      '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0.tgz
+      '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
+      '@chirag127/oriz-search': file:vendor/chirag127-oriz-search-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react: 1.89.0(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - '@types/react-dom'
+      - date-fns
+
+  '@chirag127/oriz-search@file:vendor/chirag127-oriz-search-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
+      '@chirag127/oriz-ui': file:vendor/chirag127-oriz-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - '@types/react-dom'
+      - date-fns
+      - lucide-react
+
+  '@chirag127/oriz-seo@file:vendor/chirag127-oriz-seo-0.2.0.tgz(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      next: 16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+
+  '@chirag127/oriz-theme@file:vendor/chirag127-oriz-theme-0.1.0.tgz(shadcn@4.24.1(supports-color@10.2.2))(tailwindcss@4.3.5)(tw-animate-css@1.4.0)':
+    optionalDependencies:
       shadcn: 4.24.1(supports-color@10.2.2)
       tailwindcss: 4.3.5
       tw-animate-css: 1.4.0
 
-  '@chirag127/oriz-shell@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/oriz-ui@file:vendor/chirag127-oriz-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
@@ -4213,15 +4306,6 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
       - date-fns
-
-  '@chirag127/oz-ai@file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)':
-    optionalDependencies:
-      react: 19.3.1
-
-  '@chirag127/seo@file:vendor/chirag127-seo-0.2.0.tgz(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      next: 16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
 
   '@cloudflare/kv-asset-handler@0.5.1': {}
 
