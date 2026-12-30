@@ -54,33 +54,44 @@ export function QrScanTool() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number>(0);
+  const cameraSequence = useRef(0);
 
   const stop = useCallback(() => {
+    cameraSequence.current += 1;
     window.clearTimeout(timerRef.current);
     for (const track of streamRef.current?.getTracks() ?? []) track.stop();
     streamRef.current = null;
+    if (videoRef.current) videoRef.current.srcObject = null;
     setScanning(false);
   }, []);
 
   useEffect(() => stop, [stop]);
 
   const startCamera = async () => {
+    const sequence = ++cameraSequence.current;
     setErr('');
     setResults([]);
+    setStatus('Starting camera...');
+    setScanning(true);
     try {
       const detector = await getDetector();
+      if (sequence !== cameraSequence.current) return;
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      streamRef.current = stream;
       const video = videoRef.current;
-      if (!video) return;
+      if (sequence !== cameraSequence.current || !video) {
+        for (const track of stream.getTracks()) track.stop();
+        return;
+      }
+      streamRef.current = stream;
       video.srcObject = stream;
       await video.play();
-      setScanning(true);
+      if (sequence !== cameraSequence.current) return;
       setStatus('Point the camera at a code.');
       const tick = async () => {
-        if (!streamRef.current) return;
+        if (sequence !== cameraSequence.current) return;
         if (video.readyState >= video.HAVE_ENOUGH_DATA) {
           const found = await detector.detect(video).catch(() => []);
+          if (sequence !== cameraSequence.current) return;
           if (found.length > 0) {
             setResults(found.map((f) => ({ rawValue: f.rawValue, format: f.format })));
             setStatus('Code found. Camera stopped.');
@@ -92,7 +103,9 @@ export function QrScanTool() {
       };
       void tick();
     } catch (e) {
+      if (sequence !== cameraSequence.current) return;
       setErr(e instanceof Error ? `Camera error: ${e.message}` : 'Camera not available.');
+      setStatus('');
       stop();
     }
   };
@@ -106,8 +119,12 @@ export function QrScanTool() {
     try {
       const detector = await getDetector();
       const bitmap = await createImageBitmap(file);
-      const found = await detector.detect(bitmap);
-      bitmap.close();
+      let found: Detected[];
+      try {
+        found = await detector.detect(bitmap);
+      } finally {
+        bitmap.close();
+      }
       if (found.length === 0) {
         setStatus('');
         setErr('No QR code or barcode found in this image. Try a sharper, closer photo.');

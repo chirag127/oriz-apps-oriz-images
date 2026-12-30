@@ -37,7 +37,7 @@ export function SiteShell({ children }: { readonly children: ReactNode }) {
       brandIcon={BRAND_ICON}
       footer={{
         brandName: 'Oriz Images',
-        tagline: 'Free image, photo, OCR and QR tools that run in your browser. Files stay on your device.',
+        tagline: 'Free image, photo, OCR and QR tools in your browser. Cloud AI is optional.',
         columns: [
           {
             title: 'Popular tools',

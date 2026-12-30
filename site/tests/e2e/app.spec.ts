@@ -3,6 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { makePng } from './fixtures';
 
+declare global {
+  interface Window {
+    imageTestBitmaps: ImageBitmap[];
+  }
+}
+
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const TOOL_SLUGS = [
@@ -139,11 +145,79 @@ test('EXIF tool: shows smart tags and strips metadata', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Download clean/ })).toBeVisible();
 });
 
+test('alt text replaces and releases synthetic images and escapes the copied HTML', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    return url.hostname === '127.0.0.1' || url.protocol === 'blob:' ? route.continue() : route.abort();
+  });
+  await page.addInitScript(() => {
+    const original = window.createImageBitmap.bind(window);
+    const bitmaps: ImageBitmap[] = [];
+    window.imageTestBitmaps = bitmaps;
+    window.createImageBitmap = (async (...args: Parameters<typeof createImageBitmap>) => {
+      const bitmap = await original(...args);
+      bitmaps.push(bitmap);
+      return bitmap;
+    }) as typeof createImageBitmap;
+  });
+  await page.goto('/images/alt-text/');
+  const input = page.getByTestId('file-input');
+  await input.setInputFiles({ name: 'first.png', mimeType: 'image/png', buffer: makePng(40, 30) });
+  await expect(page.getByAltText('first.png')).toBeVisible();
+  await input.setInputFiles({ name: 'photo" onerror="bad.png', mimeType: 'image/png', buffer: makePng(30, 20) });
+  await expect(page.getByAltText('photo" onerror="bad.png')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.imageTestBitmaps[0]?.width)).toBe(0);
+  await page.getByLabel('Alt text', { exact: true }).fill('A "synthetic" image <example>');
+  await page.getByRole('button', { name: 'Copy HTML' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    '<img src="photo&quot; onerror=&quot;bad.png" alt="A &quot;synthetic&quot; image &lt;example>">',
+  );
+  await page.getByRole('link', { name: 'QR generator' }).first().click();
+  await expect(page).toHaveURL(/\/images\/qr\/$/);
+  await expect.poll(() => page.evaluate(() => window.imageTestBitmaps[1]?.width)).toBe(0);
+});
+
+for (const feature of ['alt-text', 'qr-fill'] as const) {
+  test(`${feature} does not send synthetic sensitive input to unclassified providers`, async ({ page }) => {
+    const external: string[] = [];
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === '127.0.0.1' || url.protocol === 'blob:') return route.continue();
+      external.push(url.hostname);
+      return route.abort();
+    });
+    await page.addInitScript(() => {
+      localStorage.setItem('oz-ai:consent', JSON.stringify({ granted: true, at: 0, version: 1 }));
+      localStorage.setItem('oz-ai:settings', JSON.stringify({
+        schema: 3,
+        enabled: { 'chrome-ai': false, webllm: false, ollama: false, pollinations: true },
+      }));
+    });
+    if (feature === 'alt-text') {
+      await page.goto('/images/alt-text/');
+      await page.getByTestId('file-input').setInputFiles({
+        name: 'synthetic.png', mimeType: 'image/png', buffer: makePng(40, 30),
+      });
+      await expect(page.getByAltText('synthetic.png')).toBeVisible();
+      await page.getByRole('button', { name: 'Use cloud AI (sends the image)' }).click();
+    } else {
+      await page.goto('/images/qr/');
+      await page.getByLabel('Describe it (optional)').fill('Synthetic Wi-Fi password: example-only');
+      await page.getByRole('button', { name: 'Fill with AI' }).click();
+    }
+    await expect(page.getByRole('alert')).toContainText('All AI providers that meet the privacy level failed');
+    expect(external).toEqual([]);
+  });
+}
+
 test('AI tools never download a model or call AI on load', async ({ page }) => {
   const external: string[] = [];
-  page.on('request', (req) => {
-    const url = new URL(req.url());
-    if (url.hostname !== '127.0.0.1') external.push(url.hostname);
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1' || url.protocol === 'blob:') return route.continue();
+    external.push(url.hostname);
+    return route.abort();
   });
   for (const slug of ['background-remove', 'ocr', 'alt-text', 'generate']) {
     await page.goto(`/images/${slug}/`);
@@ -151,3 +225,62 @@ test('AI tools never download a model or call AI on load', async ({ page }) => {
   }
   expect(external).toEqual([]);
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`theme at ${viewport.width}px`, () => {
+    test.use({ viewport });
+
+    test('defaults to light and preserves explicit light, dark and system choices', async ({ page }) => {
+      await page.route('**/*', (route) => {
+        const url = new URL(route.request().url());
+        return url.hostname === '127.0.0.1' || url.protocol === 'blob:' ? route.continue() : route.abort();
+      });
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.goto('/images/');
+      const root = page.locator('html');
+      await expect(root).not.toHaveClass(/\bdark\b/);
+      expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+
+      for (const [choice, dark] of [['dark', true], ['light', false], ['system', true]] as const) {
+        await page.getByLabel('Theme', { exact: true }).first().click();
+        await page.locator(`[data-theme-choice="${choice}"]`).click();
+        await expect(page.locator('[data-oriz-theme-status]')).toHaveText('Theme preference saved.');
+        expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(choice);
+        await page.reload();
+        if (dark) await expect(root).toHaveClass(/\bdark\b/);
+        else await expect(root).not.toHaveClass(/\bdark\b/);
+      }
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expect(root).not.toHaveClass(/\bdark\b/);
+      expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+    });
+
+    test('blocked theme storage starts light and reports an unsaved choice', async ({ page }) => {
+      await page.route('**/*', (route) => {
+        const url = new URL(route.request().url());
+        return url.hostname === '127.0.0.1' || url.protocol === 'blob:' ? route.continue() : route.abort();
+      });
+      await page.addInitScript(() => {
+        const get = Storage.prototype.getItem;
+        const set = Storage.prototype.setItem;
+        Storage.prototype.getItem = function (key) {
+          if (key === 'theme') throw new DOMException('Blocked', 'SecurityError');
+          return get.call(this, key);
+        };
+        Storage.prototype.setItem = function (key, value) {
+          if (key === 'theme') throw new DOMException('Blocked', 'SecurityError');
+          return set.call(this, key, value);
+        };
+      });
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.goto('/images/');
+      await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+      await page.getByLabel('Theme', { exact: true }).first().click();
+      await page.locator('[data-theme-choice="dark"]').click();
+      await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      await expect(page.locator('[data-oriz-theme-status]')).toContainText('could not be saved');
+      await page.reload();
+      await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+    });
+  });
+}

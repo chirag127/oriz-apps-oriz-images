@@ -328,7 +328,7 @@ export const IMAGE_TOOLS: readonly ImageToolDef[] = [
     group: 'ai',
     name: 'Alt text & image caption generator',
     shortName: 'Alt text & caption',
-    tagline: 'Write accessible alt text with Chrome built-in AI, on-device SmolVLM or your own vision key.',
+    tagline: 'Write accessible alt text with Chrome built-in AI, on-device SmolVLM or an eligible vision provider.',
     description:
       'Generate concise, accessible alt text and captions for images using Chrome Prompt API, opt-in on-device SmolVLM-256M, or your configured AI provider in Settings.',
     howToTitle: 'How to generate accessible alt text for an image',
@@ -336,7 +336,7 @@ export const IMAGE_TOOLS: readonly ImageToolDef[] = [
       { title: 'Load an image', text: 'Drop the photo or graphic you need to describe.' },
       {
         title: 'Choose a vision mode',
-        text: 'Use Chrome built-in AI, download SmolVLM-256M on device, or use your configured cloud vision provider.',
+        text: 'Use Chrome built-in AI, download SmolVLM-256M on device, or use an eligible configured vision provider.',
       },
       {
         title: 'Refine and copy',

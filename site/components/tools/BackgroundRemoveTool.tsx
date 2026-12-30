@@ -48,12 +48,13 @@ export function BackgroundRemoveTool() {
     setReady(getOnDevice().isDownloaded(model));
   }, [model]);
 
-  useEffect(() => {
-    return () => {
-      if (beforeUrl) URL.revokeObjectURL(beforeUrl);
-      if (resultUrl) URL.revokeObjectURL(resultUrl);
-    };
-  }, [beforeUrl, resultUrl]);
+  useEffect(() => () => {
+    if (beforeUrl) URL.revokeObjectURL(beforeUrl);
+  }, [beforeUrl]);
+
+  useEffect(() => () => {
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+  }, [resultUrl]);
 
   useEffect(() => {
     if (!cutout) return;
@@ -97,6 +98,7 @@ export function BackgroundRemoveTool() {
     setFile(f);
     setCutout(null);
     setResultBlob(null);
+    setResultUrl('');
     setBeforeUrl((prev) => {
       if (prev) URL.revokeObjectURL(prev);
       return URL.createObjectURL(f);
@@ -132,6 +134,7 @@ export function BackgroundRemoveTool() {
             id="bg-model"
             className="w-full"
             value={model}
+            disabled={dlProgress !== null}
             onChange={(e) => setModel(e.target.value as ModelId)}
           >
             <NativeSelectOption value="modnet">

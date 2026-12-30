@@ -4,7 +4,7 @@ import { AI_THIRD_PARTY_NOTICE, downloadAdvice, onDeviceModel } from '@chirag127
 import { AiConsentDialog, useAiConsent } from '@chirag127/oriz-ai-settings';
 import { Button, Progress, Textarea } from '@chirag127/oriz-ui';
 import { CheckIcon, CopyIcon, DownloadIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Assist } from '@/components/ai/Assist';
 import { ErrorText, Field, StatusText } from '@/components/tool/controls';
 import { FileDrop } from '@/components/tool/FileDrop';
@@ -16,8 +16,8 @@ const PROMPT =
   'Write one concise alt text sentence (at most 20 words) that describes this image. Plain text only.';
 
 export function htmlImgSnippet(alt: string, src = 'image.jpg'): string {
-  const escaped = alt.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  return `<img src="${src}" alt="${escaped}">`;
+  const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return `<img src="${escape(src)}" alt="${escape(alt)}">`;
 }
 
 export function AltTextTool() {
@@ -32,6 +32,7 @@ export function AltTextTool() {
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState('');
   const [err, setErr] = useState('');
+  const loadSequence = useRef(0);
 
   const vlm = onDeviceModel('smolvlm-256m');
   const advice = downloadAdvice(vlm.bytes);
@@ -46,12 +47,20 @@ export function AltTextTool() {
     };
   }, [previewUrl]);
 
+  useEffect(() => () => img?.bitmap.close(), [img]);
+  useEffect(() => () => { loadSequence.current += 1; }, []);
+
   const onFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
+    const sequence = ++loadSequence.current;
     setErr('');
     try {
       const loaded = await loadImage(f);
+      if (sequence !== loadSequence.current) {
+        loaded.bitmap.close();
+        return;
+      }
       setImg(loaded);
       setAlt('');
       setSource('');
@@ -60,7 +69,7 @@ export function AltTextTool() {
         return URL.createObjectURL(f);
       });
     } catch (e) {
-      setErr(e instanceof Error ? e.message : 'Could not open image.');
+      if (sequence === loadSequence.current) setErr(e instanceof Error ? e.message : 'Could not open image.');
     }
   };
 
@@ -117,7 +126,7 @@ export function AltTextTool() {
     } catch (e) {
       setErr(
         e instanceof Error
-          ? `${e.message}. Vision needs a provider that accepts images and does not log prompts, such as your own Gemini key in Settings.`
+          ? `${e.message}. Vision needs an eligible provider that accepts images and satisfies the selected privacy level.`
           : 'Cloud AI failed.',
       );
     } finally {
@@ -152,6 +161,7 @@ export function AltTextTool() {
         compact={Boolean(img)}
         onFiles={(f) => void onFiles(f)}
         label={img ? 'Choose another image' : 'Drop an image to describe'}
+        hint="JPG, PNG, WebP, AVIF, GIF or HEIC. Cloud AI sends a copy only when you choose it."
       />
       <ErrorText>{err}</ErrorText>
 

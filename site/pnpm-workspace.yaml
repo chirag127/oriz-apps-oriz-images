@@ -21,9 +21,9 @@ minimumReleaseAgeExclude:
   - workerd@1.20261208.1
   - wrangler@4.173.0
 overrides:
-  "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0.tgz"
+  "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0-privacy-ondevice-v3.tgz"
   "@chirag127/oriz-core": "file:./vendor/chirag127-oriz-core-0.1.0.tgz"
-  "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0.tgz"
+  "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0-light-default.tgz"
   "@chirag127/oriz-search": "file:./vendor/chirag127-oriz-search-0.1.0.tgz"
   "@chirag127/oriz-ui": "file:./vendor/chirag127-oriz-ui-0.1.0.tgz"
   "@chirag127/oriz-react": "file:./vendor/chirag127-oriz-react-0.1.0.tgz"

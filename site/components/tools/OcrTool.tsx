@@ -97,6 +97,7 @@ export function OcrTool() {
             id="ocr-lang"
             className="w-full"
             value={lang}
+            disabled={loading}
             onChange={(e) => setLang(e.target.value)}
           >
             {OCR_LANGUAGES.map((l) => (

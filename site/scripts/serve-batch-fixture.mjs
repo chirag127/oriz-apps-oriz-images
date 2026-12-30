@@ -9,13 +9,16 @@ const port = Number(process.env.E2E_PORT ?? 4393);
 const server = await createServer({
   configFile: false,
   root: process.cwd(),
-  resolve: { alias: { '@': process.cwd() } },
+  resolve: { alias: [
+    { find: '@/lib/ai-client', replacement: `${process.cwd()}/tests/e2e/model-ai-client-fixture.ts` },
+    { find: '@', replacement: process.cwd() },
+  ] },
   server: { host: '127.0.0.1', port, strictPort: true },
   plugins: [{
     name: 'batch-tool-fixture',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        if (!/^\/images\/(compress|convert|resize)?\/?$/.test(req.url ?? '')) return next();
+        if (!/^\/images\/(compress|convert|resize|background-remove|ocr)?\/?$/.test(req.url ?? '')) return next();
         const html = await server.transformIndexHtml(req.url, '<!doctype html><html lang="en"><head><title>Batch tool fixture</title></head><body><div id="root"></div><script type="module" src="/tests/e2e/batch-fixture.tsx"></script></body></html>');
         res.setHeader('content-type', 'text/html');
         res.end(html);

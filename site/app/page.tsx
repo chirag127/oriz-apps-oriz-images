@@ -8,7 +8,7 @@ import { buildHomeJsonLd, buildPageMeta } from '@/lib/seo';
 export const metadata: Metadata = buildPageMeta({
   title: 'Free image tools in your browser',
   description:
-    'Compress images to a target KB, resize, crop, convert HEIC and AVIF, size exam and passport photos, strip EXIF, remove backgrounds, run OCR, write alt text and make or scan QR codes. No upload.',
+    'Compress images to a target KB, resize, crop, convert HEIC and AVIF, size exam and passport photos, strip EXIF, remove backgrounds, run OCR, write alt text and make or scan QR codes. Optional cloud AI sends data to a provider.',
   path: '/',
 });
 
@@ -24,8 +24,8 @@ export default function HomePage() {
           Free image tools in your browser
         </h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          {IMAGE_TOOLS.length} tools for photos, exam forms, OCR and QR codes. Your images stay on your
-          device. No sign-up, no watermark.
+          {IMAGE_TOOLS.length} tools for photos, exam forms, OCR and QR codes. Image processing runs on your
+          device; optional cloud AI sends a copy to an eligible provider. No watermark.
         </p>
       </section>
       {IMAGE_GROUPS.map((group) => (

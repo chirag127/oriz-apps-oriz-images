@@ -21,13 +21,24 @@ function findInPnpm(prefix: string, subpath: string): string | null {
 const zxingWasm = findInPnpm('zxing-wasm@', join('zxing-wasm', 'dist', 'reader', 'zxing_reader.wasm'));
 const avifWasm = resolve(root, 'node_modules', '@jsquash', 'avif', 'codec', 'enc', 'avif_enc.wasm');
 const tesseractWorker = resolve(root, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js');
+const tesseractWorkerNotices = resolve(root, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js.LICENSE.txt');
 const tesseractCoreDir = findInPnpm('tesseract.js-core@', 'tesseract.js-core');
+const zxingLicense = findInPnpm('zxing-wasm@', join('zxing-wasm', 'LICENSE'));
+const licenses = [
+  [zxingLicense, 'zxing-wasm-LICENSE.txt'],
+  [resolve(root, 'node_modules', '@jsquash', 'avif', 'LICENSE'), 'jsquash-avif-LICENSE.txt'],
+  [resolve(root, 'node_modules', 'tesseract.js', 'LICENSE.md'), 'tesseract-js-LICENSE.txt'],
+  [tesseractCoreDir && join(tesseractCoreDir, 'LICENSE'), 'tesseract-core-LICENSE.txt'],
+  [resolve(root, 'node_modules', 'heic-to', 'LICENSE'), 'heic-to-LICENSE.txt'],
+] as const;
 
 for (const [label, file] of [
   ['zxing_reader.wasm', zxingWasm],
   ['avif_enc.wasm', avifWasm],
   ['tesseract worker.min.js', tesseractWorker],
+  ['tesseract worker notices', tesseractWorkerNotices],
   ['tesseract.js-core', tesseractCoreDir],
+  ...licenses.map(([file, label]) => [label, file] as const),
 ] as const) {
   if (!file || !existsSync(file)) {
     console.error(`Missing ${label}. Run pnpm install first.`);
@@ -37,10 +48,13 @@ for (const [label, file] of [
 
 rmSync(target, { recursive: true, force: true });
 mkdirSync(join(target, 'tesseract'), { recursive: true });
+mkdirSync(join(target, 'licenses'), { recursive: true });
+for (const [file, name] of licenses) cpSync(file as string, join(target, 'licenses', name));
 
 cpSync(zxingWasm as string, join(target, 'zxing_reader.wasm'));
 cpSync(avifWasm, join(target, 'avif_enc.wasm'));
 cpSync(tesseractWorker, join(target, 'tesseract', 'worker.min.js'));
+cpSync(tesseractWorkerNotices, join(target, 'tesseract', 'worker.min.js.LICENSE.txt'));
 
 const coreFiles = [
   'tesseract-core-lstm.wasm.js',

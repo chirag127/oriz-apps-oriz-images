@@ -84,6 +84,23 @@ async function releaseEncoding(page: Page) {
   });
 }
 
+for (const [slug, label, button, replacement, expected] of [
+  ['background-remove', 'On-device model', /Download model/, 'birefnet-lite', 'Xenova/modnet'],
+  ['ocr', 'Text language', /Download language pack/, 'hin', 'eng'],
+] as const) {
+  test(`${slug} keeps selection stable during a model download`, async ({ page }) => {
+    await openTool(page, slug);
+    const selector = page.getByLabel(label);
+    await page.getByRole('button', { name: button }).click();
+    await expect.poll(() => page.evaluate(() => window.imagesModelFixture.started)).toEqual([expected]);
+    await expect(selector).toBeDisabled();
+    await page.evaluate(() => window.imagesModelFixture.release());
+    await expect(selector).toBeEnabled();
+    await selector.selectOption(replacement);
+    await expect(page.getByRole('button', { name: button })).toBeVisible();
+  });
+}
+
 for (const [slug, action, encoding] of [
   ['convert', 'Convert to WEBP', 'WEBP'],
   ['resize', 'Resize', 'JPEG'],
